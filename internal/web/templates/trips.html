@@ -1,0 +1,15 @@
+{{define "content"}}<div class="action-bar">
+  <p class="text-2">{{plural (len .Data) "viagem" "viagens"}}</p>
+  <a class="btn btn-primary" href="/trips/new" data-modal>{{template "icon" "plus"}}Nova viagem</a>
+</div>
+{{if .Data}}<ul class="trip-list">
+  {{range .Data}}<li class="card trip-card">
+    <div class="trip-card-head"><h2><a href="/trips/{{.ID}}">{{.Name}}</a></h2>{{template "stage-badge" .Stage}}</div>
+    <p class="text-2">{{join .Destinations}}</p>
+    <dl class="trip-facts">
+      <div><dt>Datas</dt><dd>{{.StartsOn.BR}} a {{.EndsOn.BR}}</dd></div>
+      <div><dt>Gasto</dt><dd>{{brl .Total}}</dd></div>
+    </dl>
+  </li>{{end}}
+</ul>{{else}}{{template "empty" dict "Icon" "luggage" "Title" "Nenhuma viagem" "Text" "Crie uma viagem com destinos e datas para começar."}}{{end}}
+{{end}}

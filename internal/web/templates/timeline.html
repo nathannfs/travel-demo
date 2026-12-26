@@ -1,0 +1,23 @@
+{{define "content"}}{{$d := .Data}}{{$base := printf "/trips/%s/items" $d.Trip.ID}}
+{{template "trip-header" (dict "Data" $d "Tab" "timeline")}}
+<div class="block-head">
+  <h2 class="block-title">Linha do tempo</h2>
+  <a class="btn btn-small" href="{{$base}}/new" data-modal>{{template "icon" "plus"}}Incluir</a>
+</div>
+{{if $d.Items}}<ol class="card timeline">
+  {{range $d.Items}}<li>
+    <span class="tl-icon">{{template "icon" (or (kindIcon .Kind) "luggage")}}</span>
+    <div>
+      <p class="tl-title">{{.Title}}</p>
+      <p class="tl-text"><strong>{{moment .Start}}</strong>{{if or (not .End) (ne .StartTZ .EndTZ)}} em {{zoneLabel .StartTZ}}{{end}}{{if .End}} → <strong>{{moment .End}}</strong> em {{zoneLabel .EndTZ}}{{with duration .Duration}} · {{.}}{{end}}{{end}}</p>
+      {{if or .Location .Destination}}<p class="tl-text">{{.Location}}{{if and .Location .Destination}} → {{end}}{{.Destination}}</p>{{end}}
+      {{with .Notes}}<p class="tl-text tl-notes">{{.}}</p>{{end}}
+      {{if or .RouteLink .Link}}<p class="tl-text tl-links">{{with .RouteLink}}<a href="{{.}}" target="_blank" rel="noopener noreferrer">Rota no Google Maps</a>{{end}}{{with .Link}}<a href="{{.}}" target="_blank" rel="noopener noreferrer">Reserva</a>{{end}}</p>{{end}}
+      <div class="row-actions">
+        <a class="btn btn-small" href="{{$base}}/{{.ID}}/edit" data-modal aria-label="Editar {{.Title}}">Editar</a>
+        <a class="btn btn-small btn-danger" href="{{$base}}/{{.ID}}/delete" data-modal aria-label="Apagar {{.Title}}">Apagar</a>
+      </div>
+    </div>
+  </li>{{end}}
+</ol>{{else}}{{template "empty" dict "Icon" "map" "Title" "Nada no roteiro" "Text" "Inclua cada voo, hotel, ônibus e passeio. A ordem sai sozinha, mesmo com fusos diferentes."}}{{end}}
+{{end}}

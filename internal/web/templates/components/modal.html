@@ -1,0 +1,23 @@
+{{/* Modal. The screen defines "modal" calling c-modal and "modal-body" with the content. */}}
+{{define "c-modal"}}<div class="modal{{with .Size}} modal-{{.}}{{end}}" data-c="modal"{{if .Fixed}} data-fixed{{end}}>
+  <div class="modal-backdrop" data-action="close-modal"></div>
+  <section class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modal-title" tabindex="-1">
+    <header class="modal-header">
+      <h2 id="modal-title">{{.Title}}</h2>
+      <button type="button" class="btn-icon" data-action="close-modal" aria-label="Fechar">{{template "icon" "x"}}</button>
+    </header>
+    {{template "modal-body" .Data}}
+  </section>
+</div>{{end}}
+
+{{/* Delete confirmation: the same body on the page (no JS) and in the modal. */}}
+{{define "c-confirm"}}<form method="post" action="{{.Action}}" class="confirm">
+  <div class="modal-body"><p>{{.Text}}</p></div>
+  <footer class="modal-footer">
+    <a class="btn" href="{{.Back}}" data-action="close-modal" data-focus>Cancelar</a>
+    <button type="submit" class="btn btn-danger-solid">{{.Button}}</button>
+  </footer>
+</form>{{end}}
+
+{{/* Floating notice (toast): ui.Notify stores the text before a redirect and the next full page shows it here. */}}
+{{define "c-notice"}}<div class="toasts" id="toasts" role="status" aria-live="polite">{{with .}}<div class="toast" data-c="notice">{{template "icon" "check"}}<span>{{.}}</span></div>{{end}}</div>{{end}}

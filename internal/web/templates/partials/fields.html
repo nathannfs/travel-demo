@@ -1,0 +1,39 @@
+{{/* Form controls. Build the data with formScreen: .C (text-like), .S (choice list) and .Checks (checkbox group). Never write a visible <input> or <select> by hand. */}}
+
+{{/* input: the bare control of a text-like Field (text, email, password, search, textarea, date, time). */}}
+{{define "input"}}
+  {{- if eq .Kind "textarea"}}<textarea id="c-{{.Name}}" name="{{.Name}}" rows="3"{{with .Placeholder}} placeholder="{{.}}"{{end}}{{if .Bare}} aria-label="{{.Label}}"{{end}}{{if .Error}} aria-invalid="true"{{end}}{{if or .Error .Help}} aria-describedby="d-{{.Name}}"{{end}}>{{.Value}}</textarea>
+  {{- else}}<input id="c-{{.Name}}" name="{{.Name}}" type="{{if or (eq .Kind "date") (eq .Kind "time")}}text{{else}}{{.Kind}}{{end}}" value="{{.Value}}"
+    {{- if eq .Kind "date"}} data-c="date"{{with .Range}} data-range="{{.}}" data-range-role="{{$.RangeRole}}"{{end}} maxlength="10"{{end}}
+    {{- with .Mask}} data-mask="{{.}}"{{if or (eq . "code3") (eq . "codes")}} autocapitalize="characters" spellcheck="false"{{end}}{{end}}
+    {{- if eq .Kind "time"}} data-c="time" data-step="{{.Step}}" maxlength="5"{{end}}{{with .Mode}} inputmode="{{.}}"{{end}}{{with .Placeholder}} placeholder="{{.}}"{{end}}{{with .Autocomplete}} autocomplete="{{.}}"{{end}}{{if .Required}} required{{end}}{{if .Autofocus}} autofocus{{end}}{{if .Bare}} aria-label="{{.Label}}"{{end}}{{if .Error}} aria-invalid="true"{{end}}{{if or .Error .Help}} aria-describedby="d-{{.Name}}"{{end}}>{{end}}
+  {{- with .Suffix}}<span class="suffix">{{.}}</span>{{end}}
+{{- end}}
+
+{{/* field-msg: the error, or else the help, under a control. */}}
+{{define "field-msg"}}{{if .Error}}<p class="field-msg field-msg-error" id="d-{{.Name}}">{{.Error}}</p>{{else if .Help}}<p class="field-msg" id="d-{{.Name}}">{{.Help}}</p>{{end}}{{end}}
+
+{{define "field"}}{{if .Bare}}<div class="field-input{{if .Error}} field-error{{end}}">{{template "input" .}}</div>{{else}}<div class="field{{if .Error}} field-error{{end}}">
+  <label for="c-{{.Name}}">{{.Label}}</label>
+  <div class="field-input">{{template "input" .}}</div>
+  {{- template "field-msg" .}}
+</div>{{end}}{{end}}
+
+{{/* select-field: Name, Label, Options []ui.Option, Value, All (label of the empty option), Error, Help; optional ID, Form, Class. */}}
+{{define "select-field"}}{{$id := printf "c-%s" .Name}}{{with .ID}}{{$id = .}}{{end}}<div class="field{{with .Class}} {{.}}{{end}}{{if .Error}} field-error{{end}}">
+  <label for="{{$id}}">{{.Label}}</label>
+  <div class="field-input"><select id="{{$id}}" name="{{.Name}}"{{with .Form}} form="{{.}}"{{end}}{{if .Error}} aria-invalid="true"{{end}}{{if or .Error .Help}} aria-describedby="d-{{.Name}}"{{end}}>
+    {{- with .All}}<option value="">{{.}}</option>{{end}}
+    {{- $v := .Value}}{{range .Options}}<option value="{{.Value}}"{{if eq .Value $v}} selected{{end}}>{{.Label}}</option>{{end}}
+  </select></div>
+  {{- template "field-msg" .}}
+</div>{{end}}
+
+{{/* checks-field: a group of checkboxes with one name; Value lists the ticked ones. */}}
+{{define "checks-field"}}<fieldset class="field options{{if .Error}} field-error{{end}}"{{if or .Error .Help}} aria-describedby="d-{{.Name}}"{{end}}>
+  <legend>{{.Label}}</legend>
+  {{- $f := .}}{{range .Options}}
+  <label class="option"><input type="checkbox" name="{{$f.Name}}" value="{{.Value}}"{{if $f.Checked .Value}} checked{{end}}> {{.Label}}</label>
+  {{- end}}
+  {{- template "field-msg" .}}
+</fieldset>{{end}}

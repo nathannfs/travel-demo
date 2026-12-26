@@ -1,0 +1,16 @@
+{{define "content"}}{{with .Data}}<section class="card">{{template "form" .}}</section>{{end}}{{end}}
+{{define "modal"}}{{template "c-modal" (modal .Title "sm" false .Data)}}{{end}}
+{{define "modal-body"}}{{template "form" .}}{{end}}
+
+{{define "form"}}
+<form method="post" action="{{.Action}}" class="{{if .InModal}}modal-form{{else}}form{{end}}" novalidate{{if .InModal}} hx-post="{{.Action}}" hx-target="#modal" hx-swap="innerHTML"{{end}}>
+  <div class="{{if .InModal}}modal-body{{else}}form-body{{end}} form">
+    {{with .Errors.form}}<p class="notice notice-error" role="alert">{{.}}</p>{{end}}
+    {{template "field" (.C "name" "Nome" "text" "placeholder=Ana")}}
+    {{template "field" (.C "family" "Família" "text" "placeholder=Lima" "help=Opcional. Quem é da mesma família acerta junto.")}}
+  </div>
+  <div class="{{if .InModal}}modal-footer{{else}}save-bar{{end}}">
+    <a class="btn" href="{{.Back}}" data-action="close-modal">Cancelar</a>
+    <button type="submit" class="btn btn-primary">{{if .IsNew}}Adicionar{{else}}Salvar{{end}}</button>
+  </div>
+</form>{{end}}

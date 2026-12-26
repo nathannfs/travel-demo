@@ -1,0 +1,22 @@
+{{define "base"}}<!doctype html>
+<html lang="pt-BR"{{with .ThemeClass}} class="{{.}}"{{end}}>
+<head>
+{{template "head" .}}
+</head>
+<body>
+<a class="skip-link" href="#content">Pular para o conteúdo</a>
+<div class="shell" id="shell">
+  {{template "sidebar" .}}
+  <div class="main">
+    {{template "topbar" .}}
+    <main class="content" id="content">
+{{template "content" .}}
+    </main>
+  </div>
+</div>
+{{template "tabs" .}}
+<div id="modal"></div>
+{{template "c-notice" .Notice}}
+<div class="scrim" data-action="close-drawer" hidden></div>
+</body>
+</html>{{end}}

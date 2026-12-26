@@ -1,0 +1,20 @@
+{{define "topbar"}}<header class="topbar">
+  <button type="button" class="btn-icon desktop-only" data-action="collapse" aria-label="Recolher menu">{{template "icon" "panel-left"}}</button>
+  <div class="topbar-title">
+    <nav aria-label="Trilha de navegação">
+      <ol class="breadcrumb">{{range $i, $p := .Breadcrumb}}{{if $i}}<li class="breadcrumb-sep" aria-hidden="true">›</li>{{end}}<li>{{if eq (len $.Breadcrumb) (inc $i)}}<h1>{{$p.Label}}</h1>{{else}}<a href="{{$p.URL}}">{{$p.Label}}</a>{{end}}</li>{{end}}</ol>
+    </nav>
+    <p class="topbar-sub">{{.Subtitle}}</p>
+  </div>
+  <div class="topbar-actions">
+    <details class="menu">
+      <summary class="btn-icon" aria-label="Tema">{{if eq .Theme "dark"}}{{template "icon" "moon"}}{{else if eq .Theme "light"}}{{template "icon" "sun"}}{{else}}{{template "icon" "monitor"}}{{end}}</summary>
+      <form class="menu-panel" method="post" action="/theme">
+        <input type="hidden" name="back" value="{{.Path}}">
+        <button class="menu-item" name="theme" value="light"{{if eq .Theme "light"}} aria-pressed="true"{{end}}>{{template "icon" "sun"}}Claro</button>
+        <button class="menu-item" name="theme" value="dark"{{if eq .Theme "dark"}} aria-pressed="true"{{end}}>{{template "icon" "moon"}}Escuro</button>
+        <button class="menu-item" name="theme" value="system"{{if eq .Theme "system"}} aria-pressed="true"{{end}}>{{template "icon" "monitor"}}Igual ao sistema</button>
+      </form>
+    </details>
+  </div>
+</header>{{end}}

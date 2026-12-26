@@ -1,0 +1,40 @@
+{{define "content"}}{{with .Data}}<section class="card">{{template "form" .}}</section>{{end}}{{end}}
+{{define "modal"}}{{template "c-modal" (modal .Title "lg" false .Data)}}{{end}}
+{{define "modal-body"}}{{template "form" .}}{{end}}
+
+{{define "form"}}
+<form method="post" action="{{.Action}}" class="{{if .InModal}}modal-form{{else}}form{{end}}" novalidate{{if .InModal}} hx-post="{{.Action}}" hx-target="#modal" hx-swap="innerHTML"{{end}}>
+  <div class="{{if .InModal}}modal-body{{else}}form-body{{end}} form">
+    {{with .Errors.form}}<p class="notice notice-error" role="alert">{{.}}</p>{{end}}
+    <div class="grid grid-kind">
+      {{template "select-field" (.S "kind" "Tipo" .Kinds)}}
+      {{template "field" (.C "title" "Título" "text" "placeholder=Voo São Paulo → Lisboa")}}
+    </div>
+    <fieldset class="form-group">
+      <legend>Início, na hora local</legend>
+      <div class="grid grid-3">
+        {{template "field" (.C "start_day" "Dia" "date" "placeholder=10/03/2027" "range=item:start")}}
+        {{template "field" (.C "start_hour" "Hora" "time" "placeholder=22:40")}}
+        {{template "select-field" (.S "start_tz" "Fuso de" .Zones)}}
+      </div>
+    </fieldset>
+    <fieldset class="form-group">
+      <legend>Fim, na hora local (opcional)</legend>
+      <div class="grid grid-3">
+        {{template "field" (.C "end_day" "Dia" "date" "placeholder=11/03/2027" "range=item:end")}}
+        {{template "field" (.C "end_hour" "Hora" "time" "placeholder=12:20")}}
+        {{template "select-field" (.S "end_tz" "Fuso de" .Zones)}}
+      </div>
+    </fieldset>
+    <div class="grid grid-2">
+      {{template "field" (.C "location" "Onde, ou saindo de" "text" "placeholder=Aeroporto de Guarulhos")}}
+      {{template "field" (.C "destination" "Indo para" "text" "placeholder=Aeroporto de Lisboa" "help=Com os dois aparece o link da rota.")}}
+    </div>
+    {{template "field" (.C "link" "Link da reserva" "url" "placeholder=https://…")}}
+    {{template "field" (.C "notes" "Notas" "textarea" "placeholder=Uma mala despachada")}}
+  </div>
+  <div class="{{if .InModal}}modal-footer{{else}}save-bar{{end}}">
+    <a class="btn" href="{{.Back}}" data-action="close-modal">Cancelar</a>
+    <button type="submit" class="btn btn-primary">{{if .IsNew}}Incluir{{else}}Salvar item{{end}}</button>
+  </div>
+</form>{{end}}

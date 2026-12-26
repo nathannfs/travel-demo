@@ -1,0 +1,36 @@
+{{define "home"}}<!doctype html>
+<html lang="pt-BR"{{with .ThemeClass}} class="{{.}}"{{end}}>
+<head>
+{{template "head" .}}
+<meta name="description" content="Roteiro com o fuso de cada cidade, gastos em qualquer moeda e a conta de quem paga quem. Demonstração sem cadastro.">
+</head>
+<body class="home">
+<main class="home-main">
+  <section class="home-text">
+    <p class="home-brand"><img src="{{asset "favicon.svg"}}" alt="" width="32" height="32">Travel Hub</p>
+    <h1>O roteiro da viagem e a conta de quem paga quem</h1>
+    <p>Voos e passeios em ordem, cada um no fuso da sua cidade. Gastos em qualquer moeda, com a cotação do dia. No fim, a lista de quem paga quanto para quem.</p>
+    {{if .Data.Expired}}<p class="notice notice-warning" role="status">Sua cópia expirou por falta de uso. É só abrir outra.</p>{{end}}
+    {{if .Data.Busy}}<p class="notice notice-warning" role="alert">Tem gente demais testando agora. Tente de novo em alguns minutos.</p>{{end}}
+    {{if .Data.Continue}}<p><a class="btn btn-primary btn-big" href="/trips">Continuar de onde parei</a></p>
+    {{else}}<form method="post" action="/demo"><button class="btn btn-primary btn-big">Abrir a demonstração</button></form>{{end}}
+    <p class="text-2">Sem cadastro. Você recebe uma cópia só sua, com viagens inventadas, que some 30 minutos depois do último uso.</p>
+  </section>
+  <section class="card home-sample" aria-label="Exemplo de divisão">
+    <h2>Quatro pessoas, um jantar</h2>
+    <p class="text-2">Carla pagou € 96,40 no cartão. O euro estava a R$ 6,12.</p>
+    <dl class="home-lines">
+      <div><dt>Total em reais</dt><dd>R$ 589,97</dd></div>
+      <div><dt>Parte de cada um</dt><dd>R$ 147,49</dd></div>
+      <div><dt>O centavo que sobra</dt><dd>vai para alguém, não some</dd></div>
+    </dl>
+    <h3>Para acertar</h3>
+    <ul class="settle-list">
+      <li><strong>Família Lima</strong> paga <strong>R$ 294,99</strong> para <strong>Carla</strong></li>
+      <li><strong>Bruno</strong> paga <strong>R$ 147,49</strong> para <strong>Carla</strong></li>
+    </ul>
+  </section>
+</main>
+</body>
+</html>{{end}}
+{{define "content"}}{{end}}

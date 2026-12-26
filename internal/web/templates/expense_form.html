@@ -1,0 +1,26 @@
+{{define "content"}}{{with .Data}}<section class="card">{{template "form" .}}</section>{{end}}{{end}}
+{{define "modal"}}{{template "c-modal" (modal .Title "md" false .Data)}}{{end}}
+{{define "modal-body"}}{{template "form" .}}{{end}}
+
+{{define "form"}}
+<form method="post" action="{{.Action}}" class="{{if .InModal}}modal-form{{else}}form{{end}}" novalidate{{if .InModal}} hx-post="{{.Action}}" hx-target="#modal" hx-swap="innerHTML"{{end}}>
+  <div class="{{if .InModal}}modal-body{{else}}form-body{{end}} form">
+    {{with .Errors.form}}<p class="notice notice-error" role="alert">{{.}}</p>{{end}}
+    <div class="grid">
+      {{template "field" (.C "day" "Dia" "date" "placeholder=11/03/2027")}}
+      {{template "select-field" (.S "category" "Categoria" .Categories)}}
+    </div>
+    {{template "field" (.C "description" "Descrição" "text" "placeholder=Pastéis de Belém")}}
+    <div class="grid grid-3">
+      {{template "field" (.C "currency" "Moeda" "text" "mask=code3" "placeholder=EUR")}}
+      {{template "field" (.C "amount" "Valor na moeda" "text" "mask=money" "placeholder=12,50")}}
+      {{template "field" (.C "rate" "Cotação (R$ por 1)" "text" "mask=decimal" "placeholder=6,12" "help=Em BRL, deixe vazio.")}}
+    </div>
+    {{template "select-field" (.S "paid_by" "Quem pagou" .Payers "all=Escolha")}}
+    {{template "checks-field" (.Checks "shared" "Dividir em partes iguais com" .Sharers)}}
+  </div>
+  <div class="{{if .InModal}}modal-footer{{else}}save-bar{{end}}">
+    <a class="btn" href="{{.Back}}" data-action="close-modal">Cancelar</a>
+    <button type="submit" class="btn btn-primary">{{if .IsNew}}Anotar{{else}}Salvar gasto{{end}}</button>
+  </div>
+</form>{{end}}

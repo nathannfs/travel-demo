@@ -1,0 +1,44 @@
+{{define "content"}}{{$d := .Data}}{{$base := printf "/trips/%s/expenses" $d.Trip.ID}}
+{{template "trip-header" (dict "Data" $d "Tab" "expenses")}}
+<div class="kpis">
+  <div class="card kpi">
+    <p class="kpi-label">Total gasto</p>
+    <p class="kpi-value">{{brl $d.Total}}</p>
+    <p class="kpi-note">{{range $i, $c := $d.ByCurrency}}{{if $i}} · {{end}}{{$c.Currency}} {{amount $c.Amount}}{{else}}Nenhum gasto ainda{{end}}</p>
+  </div>
+  <div class="card kpi">
+    <p class="kpi-label">Teto</p>
+    {{if $d.Trip.Budget}}<p class="kpi-value">{{brl $d.Trip.Budget}}</p>
+    <p class="kpi-note">{{if lt $d.Left 0}}Passou {{brl $d.Over}}{{else}}Sobram {{brl $d.Left}}{{end}}</p>
+    {{else}}<p class="kpi-value">Sem teto</p><p class="kpi-note">Defina em Editar</p>{{end}}
+  </div>
+  <div class="card kpi">
+    <p class="kpi-label">Falta acertar</p>
+    <p class="kpi-value">{{brl $d.ToSettle}}</p>
+    <p class="kpi-note">{{if $d.Settlements}}{{plural (len $d.Settlements) "pagamento" "pagamentos"}} na aba Divisão{{else}}Está tudo certo{{end}}</p>
+  </div>
+</div>
+<section class="trip-block">
+  <div class="block-head">
+    <h2 class="block-title">Gastos</h2>
+    {{if $d.Names}}<a class="btn btn-small" href="{{$base}}/new" data-modal>{{template "icon" "plus"}}Anotar gasto</a>{{end}}
+  </div>
+  {{if $d.Expenses}}<div class="table-scroll card table-card">
+    <table class="table table-cards">
+      <thead><tr><th scope="col">Dia</th><th scope="col">Descrição</th><th scope="col">Quem pagou</th><th scope="col">Valor</th><th scope="col">Em reais</th><th scope="col"><span class="sr">Ações</span></th></tr></thead>
+      <tbody>{{range $d.Expenses}}
+        <tr>
+          <td class="nowrap" data-label="Dia">{{.Day.BRShort}}</td>
+          <td class="cell-title"><span>{{.Description}}<br><span class="text-2">{{categoryLabel .Category}}</span></span></td>
+          <td data-label="Quem pagou"><span>{{index $d.Names .PaidBy}}<br><span class="text-2">dividido por {{len .SharedWith}}</span></span></td>
+          <td class="nowrap" data-label="Valor">{{.Currency}} {{amount .Amount}}</td>
+          <td class="nowrap" data-label="Em reais"><span><strong>{{brl .AmountBRL}}</strong>{{if ne .Currency "BRL"}}<br><span class="text-2">a {{.RateBR}}</span>{{end}}</span></td>
+          <td data-label=""><div class="row-actions"><a class="btn btn-small" href="{{$base}}/{{.ID}}/edit" data-modal aria-label="Editar {{.Description}}">Editar</a><a class="btn btn-small btn-danger" href="{{$base}}/{{.ID}}/delete" data-modal aria-label="Apagar {{.Description}}">Apagar</a></div></td>
+        </tr>{{end}}
+      </tbody>
+    </table>
+  </div>
+  {{else if $d.Names}}{{template "empty" dict "Icon" "wallet" "Title" "Nenhum gasto" "Text" "Anote na moeda em que pagou, com a cotação do dia."}}
+  {{else}}{{template "empty" dict "Icon" "users" "Title" "Quem vai?" "Text" "Para anotar um gasto, primeiro diga quem está na viagem." "Action" (printf "/trips/%s/split" $d.Trip.ID) "ActionLabel" "Adicionar pessoas"}}{{end}}
+</section>
+{{end}}

@@ -1,0 +1,21 @@
+{{define "content"}}{{with .Data}}<section class="card">{{template "form" .}}</section>{{end}}{{end}}
+{{define "modal"}}{{template "c-modal" (modal .Title "md" false .Data)}}{{end}}
+{{define "modal-body"}}{{template "form" .}}{{end}}
+
+{{define "form"}}
+<form method="post" action="{{.Action}}" class="{{if .InModal}}modal-form{{else}}form{{end}}" novalidate{{if .InModal}} hx-post="{{.Action}}" hx-target="#modal" hx-swap="innerHTML"{{end}}>
+  <div class="{{if .InModal}}modal-body{{else}}form-body{{end}} form">
+    {{with .Errors.form}}<p class="notice notice-error" role="alert">{{.}}</p>{{end}}
+    {{template "field" (.C "name" "Nome" "text" "placeholder=Lisboa em março")}}
+    {{template "field" (.C "destinations" "Destinos" "text" "placeholder=Lisboa, Porto" "help=Até 5, separados por vírgula.")}}
+    <div class="grid">
+      {{template "field" (.C "starts_on" "Ida" "date" "placeholder=10/03/2027" "range=trip:start")}}
+      {{template "field" (.C "ends_on" "Volta" "date" "placeholder=20/03/2027" "range=trip:end")}}
+    </div>
+    {{template "field" (.C "budget" "Teto de gasto" "text" "mask=money" "suffix=R$" "placeholder=20.000" "help=Opcional.")}}
+  </div>
+  <div class="{{if .InModal}}modal-footer{{else}}save-bar{{end}}">
+    <a class="btn" href="{{.Back}}" data-action="close-modal">Cancelar</a>
+    <button type="submit" class="btn btn-primary">{{if .IsNew}}Criar viagem{{else}}Salvar viagem{{end}}</button>
+  </div>
+</form>{{end}}

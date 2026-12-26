@@ -1,0 +1,20 @@
+{{/* Header of a trip and its three tabs. Takes (dict "Data" tripData "Tab" "timeline|expenses|split"). */}}
+{{define "trip-header"}}{{$base := printf "/trips/%s" .Data.Trip.ID}}<div class="trip-header">
+  <div class="action-bar trip-bar">
+    <div>
+      <h2 class="trip-name">{{.Data.Trip.Name}}</h2>
+      <p class="trip-when">{{template "stage-badge" .Data.Stage}}<span class="text-2">{{.Data.Trip.StartsOn.BR}} a {{.Data.Trip.EndsOn.BR}}</span></p>
+    </div>
+    <div class="actions">
+      <a class="btn" href="{{$base}}/edit" data-modal>Editar</a>
+      <a class="btn btn-danger" href="{{$base}}/delete" data-modal>Apagar</a>
+    </div>
+  </div>
+  <nav class="trip-tabs" aria-label="Seções da viagem">
+    <a href="{{$base}}"{{if eq .Tab "timeline"}} aria-current="page"{{end}}>{{template "icon" "map"}}<span>Roteiro</span></a>
+    <a href="{{$base}}/expenses"{{if eq .Tab "expenses"}} aria-current="page"{{end}}>{{template "icon" "wallet"}}<span>Gastos</span></a>
+    <a href="{{$base}}/split"{{if eq .Tab "split"}} aria-current="page"{{end}}>{{template "icon" "users"}}<span>Divisão</span></a>
+  </nav>
+</div>{{end}}
+
+{{define "stage-badge"}}<span class="badge badge-{{.}}">{{stageLabel .}}</span>{{end}}

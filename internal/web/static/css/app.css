@@ -1,0 +1,411 @@
+/* The screens of this app: first page, list of trips, trip tabs, timeline.
+   Generic pieces live in components.css (loaded first). */
+
+/* ---------- First page ---------- */
+
+.home {
+	background: var(--page);
+}
+
+.home-main {
+	display: grid;
+	gap: 40px;
+	align-items: center;
+	max-width: 1080px;
+	min-height: 100dvh;
+	margin: 0 auto;
+	padding: 48px 20px;
+}
+
+.home-text {
+	display: grid;
+	gap: 18px;
+	justify-items: start;
+	font-size: 16px;
+}
+
+.home-text h1 {
+	max-width: 16ch;
+	font-size: clamp(30px, 5vw, 46px);
+	font-weight: 650;
+	line-height: 1.1;
+	letter-spacing: -0.025em;
+	text-wrap: balance;
+}
+
+.home-text > p {
+	max-width: 54ch;
+}
+
+.home-text .text-2 {
+	font-size: 14px;
+}
+
+.home-brand {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	font-weight: 600;
+}
+
+.btn-big {
+	height: 48px;
+	padding: 0 22px;
+	font-size: 16px;
+}
+
+.home-sample {
+	display: grid;
+	gap: 12px;
+	padding: 24px;
+}
+
+.home-sample h2 {
+	font-size: 18px;
+	font-weight: 600;
+}
+
+.home-sample h3 {
+	margin: 4px 0 0;
+	font-size: 14px;
+	font-weight: 600;
+}
+
+.home-lines {
+	display: grid;
+	margin: 0;
+}
+
+.home-lines > div {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: space-between;
+	gap: 2px 16px;
+	padding: 10px 0;
+	border-top: 1px solid var(--line);
+}
+
+.home-lines dt {
+	color: var(--text-2);
+}
+
+.home-lines dd {
+	margin: 0;
+	font-weight: 500;
+	font-variant-numeric: tabular-nums;
+}
+
+@media (min-width: 900px) {
+	.home-main {
+		grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+		gap: 64px;
+	}
+}
+
+/* ---------- Menu ---------- */
+
+.sidebar .menu-sidebar {
+	display: grid;
+	gap: 2px;
+}
+
+.sidebar-note {
+	margin-top: auto;
+	padding: 12px;
+	font-size: 12px;
+	color: var(--text-2);
+}
+
+.breadcrumb a:hover {
+	text-decoration: underline;
+}
+
+@media (max-width: 767.98px) {
+	.tabs {
+		grid-template-columns: 1fr 1fr;
+	}
+}
+
+/* ---------- List of trips ---------- */
+
+.trip-list {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+	gap: 16px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.trip-card {
+	position: relative;
+	display: grid;
+	gap: 10px;
+	align-content: start;
+	padding: 20px;
+}
+
+.trip-card:hover {
+	border-color: var(--ui-border-ring);
+}
+
+.trip-card-head {
+	display: flex;
+	align-items: start;
+	justify-content: space-between;
+	gap: 12px;
+}
+
+.trip-card h2 {
+	font-size: 17px;
+	font-weight: 600;
+}
+
+/* the whole card opens the trip, but only the name is the link */
+.trip-card h2 a::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	border-radius: var(--radius-card);
+}
+
+.trip-facts {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px 28px;
+	margin: 6px 0 0;
+}
+
+.trip-facts dt {
+	font-size: 12px;
+	color: var(--text-2);
+}
+
+.trip-facts dd {
+	margin: 2px 0 0;
+	font-weight: 500;
+	font-variant-numeric: tabular-nums;
+}
+
+.badge-upcoming {
+	background: color-mix(in oklab, var(--color-green) 14%, transparent);
+	color: color-mix(in oklab, var(--color-green) 75%, var(--ui-text-1));
+}
+
+.badge-ongoing {
+	background: var(--primary-color);
+	color: var(--ui-primary-contrast);
+}
+
+.badge-done {
+	background: var(--ui-surface-2);
+	color: var(--text-2);
+}
+
+/* ---------- Trip header and tabs ---------- */
+
+.trip-header {
+	margin-bottom: 20px;
+}
+
+.trip-header .action-bar {
+	margin-bottom: 12px;
+}
+
+.trip-tabs {
+	display: flex;
+	gap: 4px;
+	border-bottom: 1px solid var(--line);
+	overflow-x: auto;
+	scrollbar-width: none;
+}
+
+.trip-tabs a {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	height: 44px;
+	padding: 0 14px;
+	margin-bottom: -1px;
+	border-bottom: 2px solid transparent;
+	color: var(--text-2);
+	font-weight: 500;
+	text-decoration: none;
+	white-space: nowrap;
+}
+
+.trip-tabs a:hover {
+	color: var(--text);
+}
+
+.trip-tabs a[aria-current="page"] {
+	border-bottom-color: var(--text);
+	color: var(--text);
+}
+
+.trip-bar {
+	align-items: start;
+}
+
+.trip-bar .actions {
+	display: flex;
+	flex-shrink: 0;
+	gap: 8px;
+}
+
+.trip-name {
+	margin-bottom: 6px;
+	font-size: 20px;
+	font-weight: 600;
+	letter-spacing: -0.01em;
+	overflow-wrap: anywhere;
+}
+
+.content .block-head {
+	align-items: center;
+	margin-bottom: 12px;
+}
+
+.trip-when {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 6px 10px;
+}
+
+.trip-block {
+	margin-top: 28px;
+}
+
+/* phone: two numbers per row, the odd last one takes the whole row */
+@media (max-width: 767.98px) {
+	.kpis {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 12px;
+	}
+
+	.kpis > :last-child:nth-child(odd) {
+		grid-column: 1 / -1;
+	}
+
+	.kpi {
+		padding: 12px;
+	}
+
+	.kpi-value {
+		font-size: 19px;
+	}
+}
+
+.kpi-value {
+	white-space: nowrap;
+}
+
+@media (max-width: 379.98px) {
+	.kpi-value {
+		font-size: 16px;
+	}
+
+	.trip-tabs a {
+		padding: 0 10px;
+	}
+
+	.trip-tabs a .ic {
+		display: none;
+	}
+}
+
+/* ---------- Timeline ---------- */
+
+.card.timeline {
+	padding: 20px;
+}
+
+.timeline {
+	display: grid;
+	gap: 0;
+	margin: 0;
+	list-style: none;
+}
+
+.timeline li {
+	position: relative;
+	display: grid;
+	grid-template-columns: 32px 1fr;
+	gap: 12px;
+	padding-bottom: 16px;
+}
+
+.timeline li:not(:last-child)::before {
+	content: "";
+	position: absolute;
+	left: 15px;
+	top: 32px;
+	bottom: 0;
+	border-left: 2px solid var(--line);
+}
+
+.timeline li:last-child {
+	padding-bottom: 0;
+}
+
+.tl-icon {
+	display: grid;
+	place-items: center;
+	width: 32px;
+	height: 32px;
+	border-radius: 8px;
+	background: var(--ui-primary-tint);
+	color: var(--primary-color);
+}
+
+.tl-title {
+	display: flex;
+	justify-content: space-between;
+	gap: 12px;
+	font-weight: 500;
+}
+
+.tl-text {
+	margin-top: 4px;
+	font-size: 13px;
+	color: var(--text-2);
+	overflow-wrap: anywhere;
+}
+
+.tl-text strong {
+	color: var(--text);
+	font-weight: 500;
+	font-variant-numeric: tabular-nums;
+}
+
+.tl-links {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px 16px;
+}
+
+.tl-links a {
+	color: var(--text);
+	text-decoration: underline;
+	text-underline-offset: 3px;
+}
+
+.timeline .row-actions {
+	margin-top: 8px;
+}
+
+/* ---------- Tables as cards on the phone ---------- */
+
+@media (max-width: 767.98px) {
+	.table-cards .row-actions {
+		justify-content: flex-start;
+		margin-top: 6px;
+	}
+}
+
+/* text fields have side padding; a checkbox must stay square */
+.option input[type="checkbox"] {
+	flex-shrink: 0;
+	padding: 0;
+}

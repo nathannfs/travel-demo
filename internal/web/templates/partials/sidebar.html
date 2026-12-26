@@ -1,0 +1,11 @@
+{{define "sidebar"}}<aside class="sidebar" id="sidebar" aria-label="Menu">
+  <a class="brand" href="/trips">
+    <img src="{{asset "favicon.svg"}}" alt="" width="32" height="32">
+    <span class="brand-text"><strong>Travel Hub</strong><small>Demonstração</small></span>
+  </a>
+  <nav class="menu-sidebar">
+    <a class="item" href="/trips"{{if eq .Active "/trips"}} aria-current="page"{{end}}>{{template "icon" "luggage"}}<span class="label">Viagens</span></a>
+    <a class="item" href="/reset" data-modal{{if eq .Active "/reset"}} aria-current="page"{{end}}>{{template "icon" "rotate"}}<span class="label">Recomeçar</span></a>
+  </nav>
+  <p class="sidebar-note">Esta cópia é só sua e some 30 minutos depois do último uso.</p>
+</aside>{{end}}

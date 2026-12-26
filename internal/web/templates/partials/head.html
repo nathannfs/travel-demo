@@ -1,0 +1,19 @@
+{{define "head"}}<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="htmx-config" content='{"includeIndicatorStyles":false,"attributesToSettle":[],"responseHandling":[{"code":"204","swap":false},{"code":"[23]..","swap":true},{"code":"422","swap":true},{"code":"429","swap":true},{"code":"404","swap":true},{"code":"[45]..","swap":false,"error":true}]}'>
+<meta name="color-scheme" content="light dark">
+<meta name="icons" content="{{asset "icons.svg"}}">
+<title>{{.Title}}{{if ne .Title "Travel Hub"}} · Travel Hub{{end}}</title>
+<link rel="icon" href="{{asset "favicon.svg"}}" type="image/svg+xml">
+<link rel="apple-touch-icon" href="{{asset "img/apple-touch-icon.png"}}">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#18181b" media="(prefers-color-scheme: dark)">
+<link rel="preload" href="{{asset "fonts/inter.woff2"}}" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{{asset "css/tokens.css"}}">
+<link rel="stylesheet" href="{{asset "css/components.css"}}">
+<link rel="stylesheet" href="{{asset "css/app.css"}}">
+<script src="{{asset "js/htmx.min.js"}}" defer></script>
+<script src="{{asset "js/app.js"}}" defer></script>
+<script src="{{asset "js/components.js"}}" defer></script>{{end}}
+
+{{define "icon"}}<svg class="ic" aria-hidden="true" focusable="false"><use href="{{asset "icons.svg"}}#i-{{.}}"></use></svg>{{end}}

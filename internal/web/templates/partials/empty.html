@@ -1,0 +1,6 @@
+{{define "empty"}}<div class="empty">
+  <span class="empty-tile">{{template "icon" .Icon}}</span>
+  <p class="empty-title">{{.Title}}</p>
+  {{with .Text}}<p class="empty-text">{{.}}</p>{{end}}
+  {{with .Action}}<a class="btn" href="{{.}}">{{$.ActionLabel}}</a>{{end}}
+</div>{{end}}

@@ -1,0 +1,31 @@
+{{define "content"}}{{$d := .Data}}{{$base := printf "/trips/%s/people" $d.Trip.ID}}
+{{template "trip-header" (dict "Data" $d "Tab" "split")}}
+<section>
+  <div class="block-head"><h2 class="block-title">Para acertar</h2></div>
+  {{if $d.Settlements}}<ul class="settle-list">
+    {{range $d.Settlements}}<li><strong>{{.From}}</strong> paga <strong>{{brl .Amount}}</strong> para <strong>{{.To}}</strong></li>{{end}}
+  </ul>
+  <p class="section-text">Quem é da mesma família acerta junto.</p>
+  {{else}}<p class="section-text">{{if $d.Expenses}}Está tudo certo: ninguém deve nada.{{else}}Sem gastos, não há o que acertar.{{end}}</p>{{end}}
+</section>
+<section class="trip-block">
+  <div class="block-head">
+    <h2 class="block-title">Quem vai</h2>
+    <a class="btn btn-small" href="{{$base}}/new" data-modal>{{template "icon" "plus"}}Adicionar pessoa</a>
+  </div>
+  {{if $d.Balances}}<div class="table-scroll card table-card">
+    <table class="table table-cards">
+      <thead><tr><th scope="col">Nome</th><th scope="col">Pagou</th><th scope="col">Parte</th><th scope="col">Saldo</th><th scope="col"><span class="sr">Ações</span></th></tr></thead>
+      <tbody>{{range $d.Balances}}
+        <tr>
+          <td class="cell-title"><span>{{.Participant.Name}}{{with .Participant.Family}}<br><span class="text-2">Família {{.}}</span>{{end}}</span></td>
+          <td class="nowrap" data-label="Pagou">{{brl .Paid}}</td>
+          <td class="nowrap" data-label="Parte">{{brl .Share}}</td>
+          <td class="nowrap" data-label="Saldo"><strong>{{if gt .Net 0}}recebe {{brl .Net}}{{else if lt .Net 0}}deve {{brl .Debt}}{{else}}quite{{end}}</strong></td>
+          <td data-label=""><div class="row-actions"><a class="btn btn-small" href="{{$base}}/{{.Participant.ID}}/edit" data-modal aria-label="Editar {{.Participant.Name}}">Editar</a><a class="btn btn-small btn-danger" href="{{$base}}/{{.Participant.ID}}/delete" data-modal aria-label="Tirar {{.Participant.Name}}">Tirar</a></div></td>
+        </tr>{{end}}
+      </tbody>
+    </table>
+  </div>{{else}}{{template "empty" dict "Icon" "users" "Title" "Ninguém ainda" "Text" "Adicione quem vai para dividir os gastos. Só o nome basta."}}{{end}}
+</section>
+{{end}}

@@ -1,0 +1,4 @@
+{{define "tabs"}}<nav class="tabs" aria-label="Navegação principal">
+  <a href="/trips"{{if eq .Active "/trips"}} aria-current="page"{{end}}>{{template "icon" "luggage"}}<span>Viagens</span></a>
+  <a href="/reset" data-modal{{if eq .Active "/reset"}} aria-current="page"{{end}}>{{template "icon" "rotate"}}<span>Recomeçar</span></a>
+</nav>{{end}}

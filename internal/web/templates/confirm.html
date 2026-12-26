@@ -1,0 +1,6 @@
+{{define "content"}}{{with .Data}}<section class="card confirm-page">
+  <h2>{{.Title}}</h2>
+  {{template "c-confirm" .}}
+</section>{{end}}{{end}}
+{{define "modal"}}{{template "c-modal" (modal .Data.Title "sm" true .Data)}}{{end}}
+{{define "modal-body"}}{{template "c-confirm" .}}{{end}}
