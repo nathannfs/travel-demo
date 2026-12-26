@@ -39,20 +39,26 @@ It is all in [`internal/demo/pool.go`](internal/demo/pool.go).
 
 **Who pays whom.** The largest debt meets the largest credit until everybody is even, which takes at most one payment fewer than the number of people. It is not always the fewest possible: finding that is a much harder problem, and for a group of friends the difference is rarely worth it. A test with 500 random trips checks that everybody ends at zero.
 
-**Families settle as one.** A couple shares a wallet, so what they owe each other never shows up as a payment.
+**Families settle as one.** A couple shares a wallet, so what they owe each other never shows up as a payment. Below, Davi owes money and Ana is owed more, so the Lima family only receives.
+
+![Who pays whom: two payments settle a trip of four people, two of them in the same family](docs/settle-up.png)
 
 ## Time
 
 A ticket says 22:20 in São Paulo and 13:05 in Lisbon, so that is what is stored: the local time and the zone of each end. The order of the timeline and the length of a flight come from the real instants. That is also how it catches an arrival that looks later on paper but comes before the departure.
+
+![Itinerary: a flight that leaves São Paulo at 22:20 and lands in Lisbon at 13:05 the next day takes 11h45](docs/itinerary.png)
 
 ## Run it
 
 You need Go 1.27.
 
 ```sh
+git clone https://github.com/nathannfs/travel-hub.git
+cd travel-hub
 TRAVELHUB_INSECURE=1 go run ./cmd/travelhub    # http://127.0.0.1:8080
 go test ./...
-node --test internal/web/jstest/*.cjs          # date and number typing
+node --test internal/web/jstest/*.cjs          # date and number typing, needs Node
 ```
 
 `TRAVELHUB_INSECURE` allows cookies without HTTPS and is only for your own machine. With Docker:
