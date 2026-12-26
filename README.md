@@ -88,3 +88,7 @@ Go's standard library for the server and the templates, [modernc.org/sqlite](htt
 - Exchange rates are typed by hand, not looked up.
 - Expenses are split in equal parts, with no percentages.
 - Copies live in one server's memory and temporary folder, so a restart clears them and it does not scale to two servers.
+
+## License
+
+[MIT](LICENSE). The Inter font, the Lucide icons and htmx keep their own licenses, in [`licenses`](licenses).
