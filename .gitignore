@@ -1,0 +1,4 @@
+/travelhub
+*.db
+.env*
+.DS_Store
