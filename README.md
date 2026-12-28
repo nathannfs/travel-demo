@@ -2,7 +2,7 @@
 
 Keeps a group trip in one place: the itinerary with each city's own time zone, expenses in any currency, and who pays whom at the end.
 
-**Live demo: [viagem.nathannfs.com](https://viagem.nathannfs.com)** (in Portuguese). "Abrir a demonstração" gives you a private copy with two invented trips, no sign-up. Change anything you like: nobody else sees it, and it is deleted 30 minutes after you stop using it.
+**Live demo: [travel-demo.nathannfs.com](https://travel-demo.nathannfs.com)** (in Portuguese). "Abrir a demonstração" gives you a private copy with two invented trips, no sign-up. Change anything you like: nobody else sees it, and it is deleted 30 minutes after you stop using it.
 
 ![Expenses of a trip: the total in reais, what is left of the budget and each expense with its exchange rate](docs/expenses.png)
 
